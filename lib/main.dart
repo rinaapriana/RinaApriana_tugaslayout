@@ -8,119 +8,153 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
- Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const HomePage(),
+      home: PaymentPage(),
     );
   }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class PaymentPage extends StatelessWidget {
+  PaymentPage({super.key});
 
-  void pesan(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("$text ditekan")),
-    );
-  }
+  final List<Map<String, dynamic>> menuItems = [
+    {"icon": Icons.water_drop, "title": "Water", "color": Colors.cyan},
+    {"icon": Icons.lightbulb, "title": "Electricity", "color": Colors.amber},
+    {"icon": Icons.local_fire_department, "title": "Gas", "color": Colors.redAccent},
+    {"icon": Icons.shopping_bag, "title": "Shopping", "color": Colors.pink},
+    {"icon": Icons.phone_android, "title": "Phone", "color": Colors.indigo},
+    {"icon": Icons.credit_card, "title": "Credit Card", "color": Colors.green},
+    {"icon": Icons.shield, "title": "Insurance", "color": Colors.teal},
+    {"icon": Icons.home, "title": "Mortgage", "color": Colors.deepPurple},
+    {"icon": Icons.receipt_long, "title": "Other Bills", "color": Colors.blueGrey},
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.pink.shade50,
       appBar: AppBar(
-        title: const Text("Layout Flutter"),
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.pink.shade300,
+        elevation: 0,
+        title: const Text(
+          "PAYMENT",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        centerTitle: true,
+        leading: const Icon(Icons.menu, color: Colors.white),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 15),
+            child: Icon(Icons.settings, color: Colors.white),
+          )
+        ],
       ),
-
-      body: Padding(
-        padding: const EdgeInsets.all(15),
-
-        child: Column(
-          children: [
-
-            // HEADER
-            Container(
-              height: 150,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.blue,
-                borderRadius: BorderRadius.circular(20),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.pink.shade300,
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(25),
+                bottomRight: Radius.circular(25),
               ),
-
-              child: const Center(
-                child: Text(
-                  "Welcome Flutter",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 35,
+                  backgroundColor: Colors.white,
+                  child: Icon(
+                    Icons.person,
+                    size: 50,
+                    color: Colors.pink.shade300,
                   ),
                 ),
-              ),
+                const SizedBox(width: 15),
+                const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "BALANCE",
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      "\$4,180.20",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
+          ),
 
-            const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-            // MENU
-            Expanded(
-              child: GridView.count(
-                crossAxisCount: 2,
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: menuItems.length,
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                childAspectRatio: 0.85,
                 crossAxisSpacing: 15,
                 mainAxisSpacing: 15,
-
-                children: [
-
-                  tombol(context, Icons.home, "Home", Colors.orange),
-                  tombol(context, Icons.person, "Profile", Colors.green),
-                  tombol(context, Icons.message, "Chat", Colors.purple),
-                  tombol(context, Icons.settings, "Setting", Colors.red),
-
-                ],
               ),
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget tombol(
-    BuildContext context,
-    IconData icon,
-    String text,
-    Color warna,
-  ) {
-    return InkWell(
-      onTap: () => pesan(context, text),
-
-      child: Container(
-        decoration: BoxDecoration(
-          color: warna,
-          borderRadius: BorderRadius.circular(20),
-        ),
-
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-
-            Icon(
-              icon,
-              size: 50,
-              color: Colors.white,
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 35,
+                      backgroundColor: menuItems[index]["color"],
+                      child: Icon(
+                        menuItems[index]["icon"],
+                        color: Colors.white,
+                        size: 35,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      menuItems[index]["title"],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
+          ),
 
-            const SizedBox(height: 10),
-
-            Text(
-              text,
-              style: const TextStyle(
-                color: Colors.white,
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Text(
+              "more >>",
+              style: TextStyle(
+                color: Colors.pink.shade400,
                 fontSize: 18,
+                fontWeight: FontWeight.bold,
               ),
-            )
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
